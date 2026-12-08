@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEZKOBOYT</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090711;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding-bottom:90px;
+}
+header{
+ padding:25px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:900;color:#c084fc}
+.badge{background:#25143b;color:#d8b4fe;padding:8px 13px;border-radius:20px;font-size:12px}
+.container{padding:15px 20px;max-width:600px;margin:auto}
+.balance{
+ background:linear-gradient(135deg,#38145e,#170d29,#251047);
+ border:1px solid #873bcb;
+ border-radius:22px;
+ padding:25px;
+ box-shadow:0 0 25px #8625b944;
+}
+.small{color:#c4a5e9;font-size:13px}
+.coins{font-size:38px;font-weight:bold;margin:12px 0}
+.coin{color:#d8a4ff}
+.section-title{font-size:19px;margin:27px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#171222;
+ border:1px solid #342347;
+ border-radius:17px;
+ padding:20px 14px;
+ min-height:115px;
+ cursor:pointer;
+ transition:.2s;
+}
+.card:hover{border-color:#bd69ff;transform:translateY(-2px)}
+.card .emoji{font-size:27px}
+.card h3{font-size:15px;margin-top:12px}
+.card p{color:#a99bb9;font-size:12px;margin-top:6px}
+.task{
+ background:#171222;
+ border:1px solid #342347;
+ padding:17px;
+ border-radius:15px;
+ margin-bottom:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.task button,.action{
+ background:#9b4de0;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:10px 14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.task button:disabled{background:#51425f}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#130e1d;
+ border-top:1px solid #39234e;
+ display:flex;
+ justify-content:space-around;
+ padding:15px 5px;
+}
+nav button{
+ background:none;border:0;color:#bba9ce;
+ font-size:12px;cursor:pointer;
+}
+nav button.active{color:#d69aff}
+.page{display:none}
+.page.active{display:block}
+.notice{
+ margin-top:18px;
+ padding:15px;
+ border-radius:14px;
+ background:#21152f;
+ color:#cbb4e2;
+ font-size:12px;
+ line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚡ TEZKOBOYT</div>
+ <div class="badge">● ONLINE</div>
+</header>
+
+<main class="container">
+
+<section id="home" class="page active">
+ <div class="balance">
+  <div class="small">SIZNING BALANSINGIZ</div>
+  <div class="coins"><span class="coin">◈</span> <span id="balance">0</span></div>
+  <div class="small">TEZKOBOYT COINS</div>
+ </div>
+
+ <h2 class="section-title">Asosiy menyu</h2>
+ <div class="grid">
+  <div class="card" onclick="showPage('tasks')">
+   <div class="emoji">🎯</div>
+   <h3>Topshiriqlar</h3>
+   <p>Coin yig'ish</p>
+  </div>
+  <div class="card" onclick="showPage('rewards')">
+   <div class="emoji">🎁</div>
+   <h3>Mukofotlar</h3>
+   <p>Mukofotlarni ko'rish</p>
+  </div>
+  <div class="card" onclick="showPage('ads')">
+   <div class="emoji">📢</div>
+   <h3>Reklama</h3>
+   <p>Reklama joylashtirish</p>
+  </div>
+  <div class="card" onclick="showPage('profile')">
+   <div class="emoji">👤</div>
+   <h3>Profil</h3>
+   <p>Shaxsiy kabinet</p>
+  </div>
+ </div>
+ <div class="notice">TEZKOBOYT — topshiriqlar va mukofotlar platformasi. Bu hozircha demo versiya.</div>
+</section>
+
+<section id="tasks" class="page">
+ <h2 class="section-title">🎯 Topshiriqlar</h2>
+ <div class="task">
+  <div><b>Ilovani sinab ko'rish</b><p class="small">Demo topshiriq</p></div>
+  <button onclick="alert('Bu demo topshiriq. Hozircha mukofot berilmaydi.')">Ko'rish</button>
+ </div>
+ <div class="task">
+  <div><b>So'rovnomada qatnashish</b><p class="small">Demo topshiriq</p></div>
+  <button onclick="alert('Bu demo topshiriq. Hozircha mukofot berilmaydi.')">Ko'rish</button>
+ </div>
+</section>
+
+<section id="rewards" class="page">
+ <h2 class="section-title">🎁 Mukofotlar</h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">⭐</div><h3>Telegram Stars</h3><p>Tez orada</p></div>
+  <div class="card"><div class="emoji">🎮</div><h3>O'yin sovg'alari</h3><p>Tez orada</p></div>
+ </div>
+</section>
+
+<section id="ads" class="page">
+ <h2 class="section-title">📢 Reklama markazi</h2>
+ <div class="card">
+  <div class="emoji">🚀</div>
+  <h3>O'z reklamangizni joylashtiring</h3>
+  <p>Creator va bizneslar uchun reklama bo'limi.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2 class="section-title">👤 Mening profilim</h2>
+ <div class="card">
+  <h3>TEZKOBOYT foydalanuvchisi</h3>
+  <p>Balans: <span id="profileBalance">0</span> coin</p>
+  <p>Holat: Demo аккаунт</p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠<br>Bosh sahifa</button>
+ <button onclick="showPage('tasks',this)">🎯<br>Topshiriqlar</button>
+ <button onclick="showPage('rewards',this)">🎁<br>Mukofotlar</button>
+ <button onclick="showPage('profile',this)">👤<br>Profil</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.add('active');
+}
+</script>
+</body>
+</html>
